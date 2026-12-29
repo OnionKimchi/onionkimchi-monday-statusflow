@@ -1,0 +1,69 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #1f2430;
+  --muted: #5d6475;
+  --border: #dfe3ee;
+  --primary: #0073ea;
+  --danger: #d83a52;
+  --warn: #d9822b;
+  --ok: #00854d;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.shell { max-width: 1120px; margin: 0 auto; padding: 20px; }
+.topbar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 12px; margin-bottom: 18px;
+}
+.topbar h1 { margin: 0; font-size: 22px; }
+.subtitle { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.badge {
+  background: #e6f0ff; color: var(--primary); font-weight: 600;
+  padding: 5px 10px; border-radius: 999px; font-size: 12px;
+}
+.toggle { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.btn {
+  border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px;
+  cursor: pointer; font-weight: 600; font-size: 13px;
+}
+.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.secondary { background: #fff; color: var(--text); }
+
+.kpis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px; margin-bottom: 16px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi strong { font-size: 22px; }
+.danger { color: var(--danger); }
+.warn { color: var(--warn); }
+.ok { color: var(--ok); }
+
+.alert {
+  background: #fff4e5; border: 1px solid #f0b35a; color: #7c4a03;
+  padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 13px;
+}
+.hidden { display: none; }
+
+.panel {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px; margin-bottom: 16px; overflow-x: auto;
+}
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }

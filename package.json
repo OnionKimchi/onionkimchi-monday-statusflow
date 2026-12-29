@@ -1,0 +1,20 @@
+{
+  "name": "statusflow-lite-monday",
+  "version": "1.0.0",
+  "description": "Zero-server Time in Status, SLA Breach Radar & OWASP-Safe CSV Export for monday.com hosted natively on monday code.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js",
+    "deploy": "mapps code:push"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@mondaycom/apps-sdk": "^3.0.0"
+  },
+  "author": "OnionKimchi Labs",
+  "license": "UNLICENSED"
+}

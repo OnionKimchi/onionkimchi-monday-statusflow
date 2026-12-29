@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StatusFlow Lite for monday.com</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>StatusFlow Lite</h1>
+        <p class="subtitle">Zero-Server Time in Status &amp; SLA Breach Radar (Hosted on monday code)</p>
+      </div>
+      <div class="actions">
+        <span id="plan-badge" class="badge">Plan: Free</span>
+        <label class="toggle">
+          <input type="checkbox" id="business-hours-toggle" />
+          <span>Business Hours (Pro)</span>
+        </label>
+        <button id="btn-refresh" class="btn secondary">Compute Metrics</button>
+        <button id="btn-export" class="btn primary">OWASP-Safe CSV</button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpi-grid">
+      <div class="kpi"><span class="label">Items Analyzed</span><strong id="kpi-total">-</strong></div>
+      <div class="kpi"><span class="label">SLA Breaches</span><strong id="kpi-breach" class="danger">-</strong></div>
+      <div class="kpi"><span class="label">SLA Warnings</span><strong id="kpi-warn" class="warn">-</strong></div>
+      <div class="kpi"><span class="label">Top Bottleneck</span><strong id="kpi-bottleneck">-</strong></div>
+    </section>
+
+    <section id="alert-box" class="alert hidden" role="alert"></section>
+
+    <section class="panel">
+      <h2>Status Bottleneck Summary</h2>
+      <table id="status-table">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Items</th>
+            <th>Avg Duration</th>
+            <th>Total Hours</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Item SLA &amp; Flow Breakdown</h2>
+      <table id="item-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Group</th>
+            <th>Current Status</th>
+            <th>Lead Time (h)</th>
+            <th>Cycle Time (h)</th>
+            <th>SLA</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
