@@ -52,9 +52,9 @@ export class MondayCodeStorageAdapter {
  * Factory that lazily loads @mondaycom/apps-sdk if available and a token is provided,
  * otherwise cleanly falls back to InMemoryStorageAdapter for zero-dependency testing.
  */
-export async function createStorageAdapter({ accessToken = null, forceMemory = false } = {}) {
+export async function createStorageAdapter({ accessToken = null, forceMemory = false, fallbackStorage = null } = {}) {
   if (forceMemory || !accessToken) {
-    return new InMemoryStorageAdapter();
+    return fallbackStorage ?? new InMemoryStorageAdapter();
   }
 
   try {
@@ -62,7 +62,7 @@ export async function createStorageAdapter({ accessToken = null, forceMemory = f
     const storage = new sdk.Storage(accessToken);
     return new MondayCodeStorageAdapter(storage);
   } catch {
-    return new InMemoryStorageAdapter();
+    return fallbackStorage ?? new InMemoryStorageAdapter();
   }
 }
 

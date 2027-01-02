@@ -1,24 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StatusFlow Lite for monday.com</title>
   <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/monday-sdk-js/dist/main.js"></script>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
       <div>
-        <h1>StatusFlow Lite</h1>
+        <div class="title-row">
+          <h1>StatusFlow Lite</h1>
+          <span id="connection-pill" class="conn-pill preview">
+            <span class="dot"></span>
+            <span id="connection-label">Standalone Preview Mode</span>
+          </span>
+        </div>
         <p class="subtitle">Zero-Server Time in Status &amp; SLA Breach Radar (Hosted on monday code)</p>
       </div>
       <div class="actions">
         <span id="plan-badge" class="badge">Plan: Free</span>
+        <select id="status-column-select" class="select hidden" aria-label="Status Column"></select>
         <label class="toggle">
           <input type="checkbox" id="business-hours-toggle" />
           <span>Business Hours (Pro)</span>
         </label>
+        <button id="btn-load-sample" class="btn secondary">Load Sample Data</button>
         <button id="btn-refresh" class="btn secondary">Compute Metrics</button>
         <button id="btn-export" class="btn primary">OWASP-Safe CSV</button>
       </div>
